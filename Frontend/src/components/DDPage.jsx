@@ -2,11 +2,14 @@ import React, { useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
 import { commonService } from "../utils/commonFunctions";
-  import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
+import {useNavigate} from "react-router-dom"
+
 
 const DDPage = () => {
   const { user, isAuthenticated, isLoading, getAccessTokenSilently, logout } =
     useAuth0();
+  let navigate = useNavigate()
   const [adminInfo, setAdminInfo] = useState({});
   if (isLoading) {
     return <div>Loading ...</div>;
@@ -29,21 +32,17 @@ const DDPage = () => {
       console.log(error);
     }
   };
-  const enableOrDisableMfa = async(type)=>{
+  const addPeople = ()=>{
+    navigate("/PeoplePage")
+  }
+  const enableAndDisableMfaForGrp = (type)=>{
     try {
-      console.log(type,"type")
-    const result = await commonService(`/api/user/${type}`,"post",{userID:user.sub},getAccessTokenSilently)
-    console.log(result,"result1")
-    if(result.status === 200){toast.success(result.data.message)
-}  else{
-  toast.error(result.data.message)
-} 
-  
-
+      
     } catch (error) {
-      console.log(error)
+      
     }
   }
+
   return (
     <div>
       <h2> Welcome to DDPage</h2>
@@ -64,8 +63,9 @@ const DDPage = () => {
       >
         UserInfo
       </button>
-      <button onClick={()=>enableOrDisableMfa("enableMFA")}>Enable MFA</button>
-      <button onClick={()=>enableOrDisableMfa("disableMfa")}>Disable MFA</button>
+      <button onClick={()=>addPeople()}>Add People</button>
+        <button onClick={()=>enableAndDisableMfaForGrp("enableMFA")}>Enable MFA 4r Grp</button>
+         <button onClick={()=>enableAndDisableMfaForGrp("disableMfa")}>Disable MFA 4r Grp</button>
       <h1>{adminInfo.phoneNumber}</h1>
       <ToastContainer />
     </div>

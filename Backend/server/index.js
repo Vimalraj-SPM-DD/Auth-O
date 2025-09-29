@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const reg = require("./routes/registerRoute")
 const homepage = require("./routes/homePageRoute")
+const peoplePage = require("./routes/peoplePageRoute")
 const { auth } = require('express-oauth2-jwt-bearer');
 const cookieParser  = require("cookie-parser")
 require("dotenv").config();
@@ -19,8 +20,6 @@ const jwtCheck = auth({
   tokenSigningAlg: 'RS256'
 });
 
-// enforce on all endpoints
-// app.use(jwtCheck);
 const connectMongoDb =async ()=>{
     try{
         await mongoose.connect(process.env.MONGO_CONNECTION_URL)
@@ -42,4 +41,5 @@ const startServer = () => {
 connectMongoDb()
 app.use("/api/register",reg)
 app.use("/api/user",jwtCheck,homepage)
+app.use("/api/people",jwtCheck,peoplePage)
 startServer();

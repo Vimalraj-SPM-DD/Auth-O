@@ -1,12 +1,19 @@
 const regModel = require("../models/registerModel")
+const peopleModel = require("../models/peopleModel")
 const { default: axios } = require("axios");
 const {authORequest}= require("../controllers/registerPage")
 const getUserInfo =async (req,res)=>{
     const useremail = req.query.useremail
     try {
-        const result = await regModel.findOne({email:useremail})
-        console.log(result,"check it 2")
-        if(!result) return res.status(404).json({message:"Data Not Found"})
+        const SuperAdmin = await regModel.findOne({email:useremail})
+        console.log(SuperAdmin,"check it 2")
+        if(!SuperAdmin){
+              const people = await peopleModel.findOne({email:useremail})
+        console.log(people,"check it 2")
+        if(!people) return res.status(404).json({message:"Data Not Found"})
+        return res.status(200).json({message:"successfully Fetched",data:people})   
+
+        }
         return res.status(200).json({message:"successfully Fetched",data:result})   
     } catch (error) {
         console.log(error)
